@@ -1339,7 +1339,7 @@ void PassBuilder::addVectorPasses(OptimizationLevel Level,
                                   .convertSwitchRangeToICmp(true)
                                   .convertSwitchToArithmetic(true)
                                   .convertSwitchToLookupTable(true)
-                                  .needCanonicalLoops(false)
+                                  .needCanonicalLoops(isFullLTOPreLink(LTOPhase))
                                   .hoistCommonInsts(true)
                                   .sinkCommonInsts(true)));
 
