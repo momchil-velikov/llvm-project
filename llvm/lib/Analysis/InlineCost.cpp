@@ -2322,6 +2322,9 @@ bool CallAnalyzer::simplifyCallSite(Function *F, CallBase &Call) {
     ConstantArgs.push_back(C);
   }
   if (Constant *C = ConstantFoldCall(&Call, F, ConstantArgs, TLI)) {
+    // Do all the work for folding a libcall, but discard the result.
+    if (F->getIntrinsicID() == Intrinsic::not_intrinsic)
+      return false;
     SimplifiedValues[&Call] = C;
     return true;
   }
